@@ -1,14 +1,18 @@
+//Referencias al DOM
 const $btnAgregar = document.querySelector("#btnAgregar")
 const $tareaInput = document.querySelector("#tareaInput")
 const $listaTareas = document.querySelector("#listaTareas")
+const $mostrarError = document.querySelector("#mostrarError")
 
 $btnAgregar.addEventListener("click", function () {
 
+    const TIEMPO_MENSAJE_ERROR = 2000;
 
     const tareaInput = $tareaInput.value.trim();
 
     if (tareaInput === "") {
-        alert("El campo no puede estar vacio");
+        $mostrarError.textContent = "El campo no puede estar vacio"
+        setTimeout(() => $mostrarError.textContent = "", TIEMPO_MENSAJE_ERROR);
         return;
     }
 
@@ -21,10 +25,15 @@ $btnAgregar.addEventListener("click", function () {
 
     $tareaInput.value = "";
 
+    //Marcar la tarea como completada
+    function MarcarCompletada(li){
+        li.classList.toggle("completada")
+    }
 
     li.addEventListener("click", function () {
-        li.classList.toggle("completada")
+        MarcarCompletada(li)
     })
+
 
     //Eliminar tarea
     const btnEliminar = document.createElement("button");
@@ -32,9 +41,13 @@ $btnAgregar.addEventListener("click", function () {
 
     li.appendChild(btnEliminar);
 
-    btnEliminar.addEventListener("click", function (e) {
+    function eliminarTarea(e){
         e.stopPropagation();
         li.remove();
+    }
+
+    btnEliminar.addEventListener("click", function (e) {
+        eliminarTarea(e)
     })
 
 });
